@@ -15,6 +15,7 @@ Runs entirely on your local machine. Not for public deployment.
 - Operational recommendations panel focused on electricity, efficiency, uptime and Lightning payouts
 - Malcolm AI strategy oracle integration
 - Mobile-optimised Streamlit UI + standalone offline-capable HTML PWA
+- GitHub Pages deployment workflow for fully online static access
 
 ## Open Source ASIC Integration
 
@@ -47,7 +48,22 @@ Physical open-source ASIC hardware is required for actual Bitcoin mining. Softwa
 2. In the browser menu choose **Add to Home Screen** (iOS Safari) or **Install App** / **Add to Home screen** (Android Chrome).
 3. The app launches in standalone mode, works offline for core lattice calculations and Braiins config generation, and is fully touch-optimised.
 
-Enter Braiins username, electricity cost and wallet. Use the **Braiins Pool Stack** / **Braiins** tab and **Yield Optimiser**.
+## Online GitHub Pages Deployment
+
+A GitHub Actions workflow (`.github/workflows/pages.yml`) deploys the static OmniMine mobile app to GitHub Pages.
+
+**Expected URL** (once enabled):  
+https://luxthorley.github.io/OmniMine_Sovereign/
+
+### Enable GitHub Pages (one-time)
+1. Go to the repository → **Settings** → **Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The workflow runs automatically on push to `main` (or can be triggered manually).
+
+**Important note on privacy**:  
+GitHub Pages sites are publicly accessible on the internet even if the repository is private (on plans that allow Pages from private repos). On the free plan the repository must be public for Pages to work. The Streamlit Python app remains local-only; only the static HTML lattice/config tool is published.
+
+Enter Braiins username, electricity cost and wallet. Use the **Braiins** tab and **Yield** tab.
 
 ## Maximised Yield Recommendations
 
