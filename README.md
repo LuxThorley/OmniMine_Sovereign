@@ -3,14 +3,25 @@
 Private/personal browser-based lattice mining orchestrator.  
 Runs entirely on your local machine. Not for public deployment.
 
+## Enhanced Features (Yield Maximisation Path)
+
+- Live network data pull (mempool.space hashrate & difficulty, 5-minute cache)
+- Colour-coded profitability alerts (profitable / marginal / loss)
+- Explicit break-even electricity calculator
+- Days-to-payout-threshold estimator
+- Multi-Bitaxe local monitor (multiple IPs)
+- Ideal Braiins Pool Stratum V1 + V2 configuration generator (with authority key)
+- Operational recommendations panel focused on electricity, efficiency, uptime and Lightning payouts
+- Malcolm AI strategy oracle integration
+
 ## Open Source ASIC Integration
 
-Incorporates guidance and ready-to-use configuration for the most apposite free open-source Bitcoin mining path:
+Orchestrates the free open-source Bitcoin mining path:
 
-- **Bitaxe** open-source hardware (CERN-OHL-S-2.0) + **AxeOS / ESP-Miner** firmware (GPL-3.0)
-- Direct Stratum pool configuration generators for Braiins, Foundry, ViaBTC and solo options
-- Local ASIC status query (AxeOS API)
-- Realistic profitability based on current hashprice (~$0.026/TH/day)
+- **Bitaxe** open-source hardware + **AxeOS / ESP-Miner** firmware
+- Ready-to-copy Stratum V1 and V2 settings for Braiins Pool
+- Local AxeOS status query across multiple devices
+- Realistic profitability aligned with current hashprice (~$0.026\u20130.027/TH/day)
 
 Physical open-source ASIC hardware is required for actual Bitcoin mining. Software alone cannot produce profitable hashrate.
 
@@ -21,10 +32,14 @@ Physical open-source ASIC hardware is required for actual Bitcoin mining. Softwa
 3. `streamlit run app.py`
 4. Browser opens at `http://localhost:8501`
 
-Enter your Malcolm token and BTC wallet in the sidebar. Use the **Open Source ASIC & Pool** tab for ready-to-copy pool settings.
+Enter Braiins username, electricity cost and wallet in the sidebar. Use the **Braiins Pool Stack** and **Yield Optimiser** tabs.
 
-## Reality Alignment
+## Maximised Yield Recommendations
 
-Maximum realistic profitability comes from low-cost electricity + efficient open-source ASICs (Bitaxe class or better Antminer with Braiins OS) pointed at a low-fee pool with auto-payout. No setup guarantees lucrative yields without these physical conditions.
+1. Target electricity \u2264 $0.06/kWh (dominant margin driver).
+2. Use efficient Bitaxe Gamma or multi-chip open-source boards; scale horizontally.
+3. Apply the generated Stratum V2 config and set Lightning payout rules in Braiins for lowest threshold and zero fee.
+4. Maintain 24/7 uptime; monitor via the Multi-Miner tab and Braiins dashboard.
+5. Prefer Lightning payouts to avoid on-chain fees on small balances.
 
-Private use only. Not financial advice.
+Private use only. Not financial advice. Profitability depends on hardware, power cost and network conditions.
