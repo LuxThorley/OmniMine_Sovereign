@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a0a2e">
+<title>OmniMine Sovereign — Mobile</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg: #0a0a1a; --card: #1a0a2e; --accent: #a855f7; --text: #e0e0ff; --green: #22c55e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 12px; }
+  h1 { color: var(--accent); font-size: 1.6rem; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; color: #c084fc; }
+  .card { background: var(--card); border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid #3b0764; }
+  label { display: block; margin: 8px 0 4px; font-size: 0.9rem; }
+  input, select, button, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #4c1d95; background: #0d1b2a; color: var(--text); font-size: 16px; }
+  button { background: linear-gradient(90deg, #7c3aed, #a855f7); color: white; font-weight: bold; margin-top: 12px; cursor: pointer; }
+  button:active { opacity: 0.8; }
+  .metric { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2e1065; }
+  .alert { padding: 12px; border-radius: 8px; margin: 8px 0; }
+  .profit { background: rgba(34,197,94,0.2); border-left: 4px solid var(--green); }
+  .loss { background: rgba(239,68,68,0.2); border-left: 4px solid #ef4444; }
+  pre { background: #0d1b2a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tabs button { width: auto; flex: 1; min-width: 100px; padding: 10px; font-size: 0.85rem; }
+  .tabs button.active { background: #a855f7; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>⚙ OmniMine Sovereign</h1>
+<p style="font-size:0.85rem; opacity:0.8;">Mobile • Private • Open Source Stack Aligned</p>
+
+<div class="tabs">
+  <button class="active" onclick="showTab('calc')">Lattice</button>
+  <button onclick="showTab('braiins')">Braiins</button>
+  <button onclick="showTab('opt')">Yield</button>
+</div>
+
+<div id="calc" class="tab">
+  <div class="card">
+    <h2>Profitability Lattice</h2>
+    <label>Hashrate (TH/s)</label>
+    <input type="number" id="hashrate" value="1.2" step="0.1">
+    <label>Power (Watts)</label>
+    <input type="number" id="power" value="18" step="1">
+    <label>Electricity ($/kWh)</label>
+    <input type="number" id="elec" value="0.06" step="0.005">
+    <label>BTC Price (USD)</label>
+    <input type="number" id="price" value="60250" step="100">
+    <label>Network (EH/s)</label>
+    <input type="number" id="network" value="960" step="1">
+    <button onclick="calculate()">Calculate</button>
+    <div id="results"></div>
+  </div>
+</div>
+
+<div id="braiins" class="tab hidden">
+  <div class="card">
+    <h2>Braiins Pool Config</h2>
+    <label>Braiins Username</label>
+    <input type="text" id="buser" placeholder="yourusername">
+    <label>Worker Name</label>
+    <input type="text" id="worker" value="omnimine1">
+    <button onclick="genConfig()">Generate Config</button>
+    <div id="configOut"></div>
+  </div>
+</div>
+
+<div id="opt" class="tab hidden">
+  <div class="card">
+    <h2>Yield Optimiser</h2>
+    <p><strong>Highest leverage:</strong></p>
+    <ol>
+      <li>Electricity ≤ $0.06/kWh</li>
+      <li>Efficient Bitaxe Gamma / multi-chip</li>
+      <li>Stratum V2 + Lightning payout (1 sat)</li>
+      <li>24/7 uptime</li>
+    </ol>
+    <label>Payout threshold (BTC)</label>
+    <input type="number" id="thresh" value="0.0002" step="0.0001">
+    <label>Est. daily BTC</label>
+    <input type="number" id="dailybtc" value="0.0000005" step="0.0000001">
+    <button onclick="daysTo()">Days to Threshold</button>
+    <div id="daysOut"></div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function calculate() {
+  const th = parseFloat(document.getElementById('hashrate').value) || 1.2;
+  const w = parseFloat(document.getElementById('power').value) || 18;
+  const elec = parseFloat(document.getElementById('elec').value) || 0.06;
+  const price = parseFloat(document.getElementById('price').value) || 60250;
+  const net = parseFloat(document.getElementById('network').value) || 960;
+  const netTH = net * 1e6;
+  const share = th / netTH;
+  const dailyBTC = share * 144 * 3.125;
+  const revenue = dailyBTC * price * 0.99;
+  const powerCost = (w / 1000) * 24 * elec;
+  const profit = revenue - powerCost;
+  const be = revenue / ((w / 1000) * 24);
+  const alertClass = profit > 0.01 ? 'profit' : 'loss';
+  const alertText = profit > 0.01 ? 'Profitable — maximise uptime' : 'Negative — lower electricity or improve efficiency';
+  document.getElementById('results').innerHTML = `
+    <div class="metric"><span>Daily BTC</span><span>${dailyBTC.toFixed(8)}</span></div>
+    <div class="metric"><span>Daily Revenue</span><span>$${revenue.toFixed(2)}</span></div>
+    <div class="metric"><span>Power Cost</span><span>$${powerCost.toFixed(2)}</span></div>
+    <div class="metric"><span>Daily Profit</span><span>$${profit.toFixed(2)}</span></div>
+    <div class="metric"><span>Break-even</span><span>$${be.toFixed(4)}/kWh</span></div>
+    <div class="alert ${alertClass}">${alertText}</div>
+  `;
+}
+
+function genConfig() {
+  const user = document.getElementById('buser').value || 'YOUR_USERNAME';
+  const worker = document.getElementById('worker').value || 'omnimine1';
+  const field = `${user}.${worker}`;
+  const v1 = `Stratum Host: stratum.braiins.com\nStratum Port: 3333\nStratum User: ${field}\nPassword: x`;
+  const v2 = `Stratum Protocol: Stratum V2\nStratum Host: stratum.braiins.com\nStratum Port: 3333\nSV2 Authority Pubkey: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nStratum User: ${field}\nChannel Type: Extended Channels\nRequire Authentication: On`;
+  document.getElementById('configOut').innerHTML = `
+    <h3>Stratum V1</h3><pre>${v1}</pre>
+    <h3>Stratum V2 (AxeOS 2.14+)</h3><pre>${v2}</pre>
+    <p>Copy into AxeOS. Set Lightning payout in Braiins dashboard for automatic wallet delivery.</p>
+  `;
+}
+
+function daysTo() {
+  const t = parseFloat(document.getElementById('thresh').value) || 0.0002;
+  const d = parseFloat(document.getElementById('dailybtc').value) || 0.0000005;
+  const days = d > 0 ? (t / d).toFixed(1) : '—';
+  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approx. days</span><span>${days}</span></div>`;
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
