@@ -6,86 +6,123 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1a0a2e">
-<title>OmniMine Sovereign — Mobile</title>
+<title>OmniMine Sovereign</title>
 <link rel="manifest" href="manifest.json">
 <style>
-  :root { --bg: #0a0a1a; --card: #1a0a2e; --accent: #a855f7; --text: #e0e0ff; --green: #22c55e; }
+  :root { --bg: #0a0a1a; --card: #1a0a2e; --accent: #a855f7; --text: #e0e0ff; --green: #22c55e; --muted: #a78bfa; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 12px; }
-  h1 { color: var(--accent); font-size: 1.6rem; margin: 0 0 8px; }
-  h2 { font-size: 1.2rem; color: #c084fc; }
-  .card { background: var(--card); border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid #3b0764; }
-  label { display: block; margin: 8px 0 4px; font-size: 0.9rem; }
-  input, select, button, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #4c1d95; background: #0d1b2a; color: var(--text); font-size: 16px; }
-  button { background: linear-gradient(90deg, #7c3aed, #a855f7); color: white; font-weight: bold; margin-top: 12px; cursor: pointer; }
-  button:active { opacity: 0.8; }
-  .metric { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2e1065; }
-  .alert { padding: 12px; border-radius: 8px; margin: 8px 0; }
-  .profit { background: rgba(34,197,94,0.2); border-left: 4px solid var(--green); }
-  .loss { background: rgba(239,68,68,0.2); border-left: 4px solid #ef4444; }
-  pre { background: #0d1b2a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .tabs button { width: auto; flex: 1; min-width: 100px; padding: 10px; font-size: 0.85rem; }
+  body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  h1 { color: var(--accent); font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; color: #c084fc; margin-top: 0; }
+  .subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px; margin: 14px 0; border: 1px solid #4c1d95; }
+  label { display: block; margin: 12px 0 6px; font-size: 0.95rem; font-weight: 500; }
+  .help { font-size: 0.8rem; color: #c4b5fd; margin-top: 2px; }
+  input, select, button, textarea { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #6d28d9; background: #0d1b2a; color: var(--text); font-size: 16px; }
+  button { background: linear-gradient(90deg, #7c3aed, #a855f7); color: white; font-weight: 600; margin-top: 14px; cursor: pointer; border: none; }
+  button:active { opacity: 0.85; }
+  .metric { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #2e1065; font-size: 0.95rem; }
+  .alert { padding: 14px; border-radius: 10px; margin: 12px 0; }
+  .profit { background: rgba(34,197,94,0.15); border-left: 4px solid var(--green); }
+  .loss { background: rgba(239,68,68,0.15); border-left: 4px solid #ef4444; }
+  pre { background: #0d1b2a; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; margin: 8px 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .tabs button { width: auto; flex: 1; min-width: 90px; padding: 12px 8px; font-size: 0.9rem; margin: 0; }
   .tabs button.active { background: #a855f7; }
   .hidden { display: none; }
+  a { color: #c084fc; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .link-btn { display: inline-block; background: #4c1d95; color: white; padding: 10px 14px; border-radius: 8px; margin: 6px 6px 6px 0; font-size: 0.9rem; text-align: center; }
+  ol { padding-left: 20px; }
+  li { margin: 6px 0; }
 </style>
 </head>
 <body>
 <h1>⚙ OmniMine Sovereign</h1>
-<p style="font-size:0.85rem; opacity:0.8;">Mobile • Private • Open Source Stack Aligned</p>
+<p class="subtitle">Simple personal Bitcoin mining helper • Private use</p>
 
 <div class="tabs">
-  <button class="active" onclick="showTab('calc')">Lattice</button>
-  <button onclick="showTab('braiins')">Braiins</button>
-  <button onclick="showTab('opt')">Yield</button>
+  <button class="active" onclick="showTab('start')">Start</button>
+  <button onclick="showTab('calc')">Profit</button>
+  <button onclick="showTab('braiins')">Braiins Setup</button>
+  <button onclick="showTab('opt')">Tips</button>
 </div>
 
-<div id="calc" class="tab">
+<div id="start" class="tab">
   <div class="card">
-    <h2>Profitability Lattice</h2>
+    <h2>How OmniMine works</h2>
+    <p>OmniMine helps you set up real Bitcoin mining with open-source hardware (Bitaxe) and the Braiins pool. It does not mine by itself — your physical miner does the work.</p>
+    <p><strong>Three simple steps:</strong></p>
+    <ol>
+      <li>Create a free Braiins Pool account</li>
+      <li>Connect your Bitaxe (AxeOS) using the settings generated here</li>
+      <li>Set a payout rule so Bitcoin goes straight to your wallet</li>
+    </ol>
+    <div style="margin-top:16px;">
+      <a class="link-btn" href="https://pool.braiins.com" target="_blank">Create Braiins Account</a>
+      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/" target="_blank">Braiins Guides</a>
+      <a class="link-btn" href="https://bitaxe.org" target="_blank">Bitaxe / AxeOS</a>
+    </div>
+  </div>
+</div>
+
+<div id="calc" class="tab hidden">
+  <div class="card">
+    <h2>Will it make money?</h2>
+    <p class="help">Enter your miner’s numbers. At current network conditions a single Bitaxe is usually only profitable with very cheap electricity.</p>
     <label>Hashrate (TH/s)</label>
+    <div class="help">How fast your miner hashes. A Bitaxe Gamma is typically around 1.1–1.3.</div>
     <input type="number" id="hashrate" value="1.2" step="0.1">
-    <label>Power (Watts)</label>
+    <label>Power use (Watts)</label>
+    <div class="help">How much electricity it draws. Bitaxe Gamma is usually 15–23 W.</div>
     <input type="number" id="power" value="18" step="1">
-    <label>Electricity ($/kWh)</label>
+    <label>Your electricity cost ($ per kWh)</label>
+    <div class="help">The biggest factor. Aim for $0.06 or lower.</div>
     <input type="number" id="elec" value="0.06" step="0.005">
-    <label>BTC Price (USD)</label>
+    <label>Bitcoin price (USD)</label>
     <input type="number" id="price" value="60250" step="100">
-    <label>Network (EH/s)</label>
+    <label>Network hashrate (EH/s)</label>
     <input type="number" id="network" value="960" step="1">
-    <button onclick="calculate()">Calculate</button>
+    <button onclick="calculate()">Calculate profit</button>
     <div id="results"></div>
   </div>
 </div>
 
 <div id="braiins" class="tab hidden">
   <div class="card">
-    <h2>Braiins Pool Config</h2>
-    <label>Braiins Username</label>
+    <h2>Connect to Braiins Pool</h2>
+    <p>Enter the username you chose on Braiins and a short name for this miner. Then copy the settings into your Bitaxe’s AxeOS web interface.</p>
+    <label>Your Braiins username</label>
+    <div class="help">Case-sensitive. Found in your Braiins account.</div>
     <input type="text" id="buser" placeholder="yourusername">
-    <label>Worker Name</label>
+    <label>Worker name</label>
+    <div class="help">Any short name so you can tell miners apart (e.g. livingroom1).</div>
     <input type="text" id="worker" value="omnimine1">
-    <button onclick="genConfig()">Generate Config</button>
+    <button onclick="genConfig()">Generate settings</button>
     <div id="configOut"></div>
+    <div style="margin-top:16px;">
+      <a class="link-btn" href="https://pool.braiins.com" target="_blank">Open Braiins Pool</a>
+      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/stratum-v2-manual/" target="_blank">Stratum V2 Guide</a>
+    </div>
   </div>
 </div>
 
 <div id="opt" class="tab hidden">
   <div class="card">
-    <h2>Yield Optimiser</h2>
-    <p><strong>Highest leverage:</strong></p>
+    <h2>Simple tips for better results</h2>
     <ol>
-      <li>Electricity ≤ $0.06/kWh</li>
-      <li>Efficient Bitaxe Gamma / multi-chip</li>
-      <li>Stratum V2 + Lightning payout (1 sat)</li>
-      <li>24/7 uptime</li>
+      <li><strong>Cheap electricity first</strong> — This matters more than anything else.</li>
+      <li><strong>Use efficient hardware</strong> — Latest Bitaxe Gamma or multi-chip open-source boards.</li>
+      <li><strong>Lightning payouts</strong> — In Braiins, set a Lightning address so small amounts arrive quickly and for free.</li>
+      <li><strong>Keep it running</strong> — 24/7 uptime is required for steady rewards.</li>
     </ol>
     <label>Payout threshold (BTC)</label>
     <input type="number" id="thresh" value="0.0002" step="0.0001">
-    <label>Est. daily BTC</label>
+    <label>Estimated daily Bitcoin</label>
     <input type="number" id="dailybtc" value="0.0000005" step="0.0000001">
-    <button onclick="daysTo()">Days to Threshold</button>
+    <button onclick="daysTo()">How many days until payout?</button>
     <div id="daysOut"></div>
+    <p style="margin-top:16px;"><a class="link-btn" href="https://pool.braiins.com" target="_blank">Set payout rules on Braiins</a></p>
   </div>
 </div>
 
@@ -111,27 +148,28 @@ function calculate() {
   const profit = revenue - powerCost;
   const be = revenue / ((w / 1000) * 24);
   const alertClass = profit > 0.01 ? 'profit' : 'loss';
-  const alertText = profit > 0.01 ? 'Profitable — maximise uptime' : 'Negative — lower electricity or improve efficiency';
+  const alertText = profit > 0.01 ? 'Looks profitable at these settings. Keep it running 24/7.' : 'Currently losing money. Lower electricity cost or use more efficient hardware.';
   document.getElementById('results').innerHTML = `
-    <div class="metric"><span>Daily BTC</span><span>${dailyBTC.toFixed(8)}</span></div>
-    <div class="metric"><span>Daily Revenue</span><span>$${revenue.toFixed(2)}</span></div>
-    <div class="metric"><span>Power Cost</span><span>$${powerCost.toFixed(2)}</span></div>
-    <div class="metric"><span>Daily Profit</span><span>$${profit.toFixed(2)}</span></div>
-    <div class="metric"><span>Break-even</span><span>$${be.toFixed(4)}/kWh</span></div>
+    <div class="metric"><span>Daily Bitcoin</span><span>${dailyBTC.toFixed(8)}</span></div>
+    <div class="metric"><span>Daily revenue</span><span>$${revenue.toFixed(2)}</span></div>
+    <div class="metric"><span>Daily power cost</span><span>$${powerCost.toFixed(2)}</span></div>
+    <div class="metric"><span>Daily profit</span><span>$${profit.toFixed(2)}</span></div>
+    <div class="metric"><span>Break-even electricity</span><span>$${be.toFixed(4)}/kWh</span></div>
     <div class="alert ${alertClass}">${alertText}</div>
   `;
 }
 
 function genConfig() {
-  const user = document.getElementById('buser').value || 'YOUR_USERNAME';
-  const worker = document.getElementById('worker').value || 'omnimine1';
+  const user = document.getElementById('buser').value.trim() || 'YOUR_USERNAME';
+  const worker = document.getElementById('worker').value.trim() || 'omnimine1';
   const field = `${user}.${worker}`;
-  const v1 = `Stratum Host: stratum.braiins.com\nStratum Port: 3333\nStratum User: ${field}\nPassword: x`;
-  const v2 = `Stratum Protocol: Stratum V2\nStratum Host: stratum.braiins.com\nStratum Port: 3333\nSV2 Authority Pubkey: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nStratum User: ${field}\nChannel Type: Extended Channels\nRequire Authentication: On`;
+  const v1 = `Host: stratum.braiins.com\nPort: 3333\nUser: ${field}\nPassword: x`;
+  const v2 = `Protocol: Stratum V2\nHost: stratum.braiins.com\nPort: 3333\nAuthority key: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nUser: ${field}\nChannel: Extended\nAuthentication: On`;
   document.getElementById('configOut').innerHTML = `
-    <h3>Stratum V1</h3><pre>${v1}</pre>
-    <h3>Stratum V2 (AxeOS 2.14+)</h3><pre>${v2}</pre>
-    <p>Copy into AxeOS. Set Lightning payout in Braiins dashboard for automatic wallet delivery.</p>
+    <p><strong>Copy these into your Bitaxe AxeOS Pool page:</strong></p>
+    <h3>Basic (Stratum V1)</h3><pre>${v1}</pre>
+    <h3>Recommended (Stratum V2 — AxeOS 2.14+)</h3><pre>${v2}</pre>
+    <p>After saving, restart the miner. Then set your payout address and rule on Braiins so Bitcoin is sent automatically to your wallet.</p>
   `;
 }
 
@@ -139,7 +177,7 @@ function daysTo() {
   const t = parseFloat(document.getElementById('thresh').value) || 0.0002;
   const d = parseFloat(document.getElementById('dailybtc').value) || 0.0000005;
   const days = d > 0 ? (t / d).toFixed(1) : '—';
-  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approx. days</span><span>${days}</span></div>`;
+  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approximate days</span><span>${days}</span></div><p class="help">Lightning payouts on Braiins can start from much smaller amounts.</p>`;
 }
 
 if ('serviceWorker' in navigator) {
