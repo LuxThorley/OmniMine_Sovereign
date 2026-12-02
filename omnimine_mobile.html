@@ -82,47 +82,50 @@
     <label>Bitcoin price (USD)</label>
     <input type="number" id="price" value="60250" step="100">
     <label>Network hashrate (EH/s)</label>
+    <div class="help">Current network size. Updates roughly; default is fine for estimates.</div>
     <input type="number" id="network" value="960" step="1">
-    <button onclick="calculate()">Calculate profit</button>
+    <button onclick="calculate()">Calculate Profit</button>
     <div id="results"></div>
   </div>
 </div>
 
 <div id="braiins" class="tab hidden">
   <div class="card">
-    <h2>Connect to Braiins Pool</h2>
-    <p>Enter the username you chose on Braiins and a short name for this miner. Then copy the settings into your Bitaxe’s AxeOS web interface.</p>
+    <h2>Braiins Pool Setup</h2>
+    <p class="help">Generate the exact settings for your Bitaxe. Then paste them into AxeOS.</p>
     <label>Your Braiins username</label>
-    <div class="help">Case-sensitive. Found in your Braiins account.</div>
+    <div class="help">The username you chose when creating the account (case-sensitive).</div>
     <input type="text" id="buser" placeholder="yourusername">
     <label>Worker name</label>
-    <div class="help">Any short name so you can tell miners apart (e.g. livingroom1).</div>
+    <div class="help">Any short name for this miner (e.g. bitaxe1). Helps you tell machines apart.</div>
     <input type="text" id="worker" value="omnimine1">
-    <button onclick="genConfig()">Generate settings</button>
+    <button onclick="genConfig()">Generate Settings</button>
     <div id="configOut"></div>
     <div style="margin-top:16px;">
-      <a class="link-btn" href="https://pool.braiins.com" target="_blank">Open Braiins Pool</a>
-      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/stratum-v2-manual/" target="_blank">Stratum V2 Guide</a>
+      <a class="link-btn" href="https://pool.braiins.com" target="_blank">Open Braiins Dashboard</a>
+      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/rewards-and-payouts/" target="_blank">Payout Settings Guide</a>
+      <a class="link-btn" href="https://bitaxe.org/docs" target="_blank">AxeOS Docs</a>
     </div>
+    <p class="help" style="margin-top:12px;">After generating: open AxeOS on your Bitaxe (usually http://bitaxe.local or its IP), go to Pool, paste the values, Save, then Restart. Then set a Lightning payout rule in the Braiins dashboard so rewards go to your wallet automatically.</p>
   </div>
 </div>
 
 <div id="opt" class="tab hidden">
   <div class="card">
-    <h2>Simple tips for better results</h2>
+    <h2>Tips for better results</h2>
     <ol>
-      <li><strong>Cheap electricity first</strong> — This matters more than anything else.</li>
-      <li><strong>Use efficient hardware</strong> — Latest Bitaxe Gamma or multi-chip open-source boards.</li>
-      <li><strong>Lightning payouts</strong> — In Braiins, set a Lightning address so small amounts arrive quickly and for free.</li>
-      <li><strong>Keep it running</strong> — 24/7 uptime is required for steady rewards.</li>
+      <li><strong>Electricity is everything.</strong> Target $0.06/kWh or less. This matters more than anything else.</li>
+      <li><strong>Use efficient hardware.</strong> Bitaxe Gamma or multi-chip open-source boards. Add more units rather than overclocking one heavily.</li>
+      <li><strong>Prefer Lightning payouts.</strong> In Braiins set a Lightning address. You can receive from 1 sat with no fee.</li>
+      <li><strong>Keep it running.</strong> 24/7 uptime is required for consistent results.</li>
+      <li><strong>Monitor.</strong> Check the Braiins dashboard and your AxeOS page regularly.</li>
     </ol>
     <label>Payout threshold (BTC)</label>
     <input type="number" id="thresh" value="0.0002" step="0.0001">
-    <label>Estimated daily Bitcoin</label>
+    <label>Your estimated daily BTC</label>
     <input type="number" id="dailybtc" value="0.0000005" step="0.0000001">
-    <button onclick="daysTo()">How many days until payout?</button>
+    <button onclick="daysTo()">Days to threshold</button>
     <div id="daysOut"></div>
-    <p style="margin-top:16px;"><a class="link-btn" href="https://pool.braiins.com" target="_blank">Set payout rules on Braiins</a></p>
   </div>
 </div>
 
@@ -143,16 +146,16 @@ function calculate() {
   const netTH = net * 1e6;
   const share = th / netTH;
   const dailyBTC = share * 144 * 3.125;
-  const revenue = dailyBTC * price * 0.99;
+  const revenue = dailyBTC * price * 0.975;
   const powerCost = (w / 1000) * 24 * elec;
   const profit = revenue - powerCost;
   const be = revenue / ((w / 1000) * 24);
   const alertClass = profit > 0.01 ? 'profit' : 'loss';
-  const alertText = profit > 0.01 ? 'Looks profitable at these settings. Keep it running 24/7.' : 'Currently losing money. Lower electricity cost or use more efficient hardware.';
+  const alertText = profit > 0.01 ? 'Looks profitable at this electricity cost. Keep it running.' : 'Currently losing money at this electricity cost. Cheaper power or more efficient hardware is needed.';
   document.getElementById('results').innerHTML = `
     <div class="metric"><span>Daily Bitcoin</span><span>${dailyBTC.toFixed(8)}</span></div>
     <div class="metric"><span>Daily revenue</span><span>$${revenue.toFixed(2)}</span></div>
-    <div class="metric"><span>Daily power cost</span><span>$${powerCost.toFixed(2)}</span></div>
+    <div class="metric"><span>Electricity cost</span><span>$${powerCost.toFixed(2)}</span></div>
     <div class="metric"><span>Daily profit</span><span>$${profit.toFixed(2)}</span></div>
     <div class="metric"><span>Break-even electricity</span><span>$${be.toFixed(4)}/kWh</span></div>
     <div class="alert ${alertClass}">${alertText}</div>
@@ -163,13 +166,14 @@ function genConfig() {
   const user = document.getElementById('buser').value.trim() || 'YOUR_USERNAME';
   const worker = document.getElementById('worker').value.trim() || 'omnimine1';
   const field = `${user}.${worker}`;
-  const v1 = `Host: stratum.braiins.com\nPort: 3333\nUser: ${field}\nPassword: x`;
-  const v2 = `Protocol: Stratum V2\nHost: stratum.braiins.com\nPort: 3333\nAuthority key: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nUser: ${field}\nChannel: Extended\nAuthentication: On`;
+  const v1 = `Stratum Host: stratum.braiins.com\nStratum Port: 3333\nUser: ${field}\nPassword: x`;
+  const v2 = `Protocol: Stratum V2\nHost: stratum.braiins.com\nPort: 3333\nAuthority Pubkey: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nUser: ${field}\nChannel: Extended\nRequire Auth: On`;
   document.getElementById('configOut').innerHTML = `
-    <p><strong>Copy these into your Bitaxe AxeOS Pool page:</strong></p>
-    <h3>Basic (Stratum V1)</h3><pre>${v1}</pre>
-    <h3>Recommended (Stratum V2 — AxeOS 2.14+)</h3><pre>${v2}</pre>
-    <p>After saving, restart the miner. Then set your payout address and rule on Braiins so Bitcoin is sent automatically to your wallet.</p>
+    <h3>Stratum V1 (works everywhere)</h3>
+    <pre>${v1}</pre>
+    <h3>Stratum V2 (recommended if AxeOS 2.14+)</h3>
+    <pre>${v2}</pre>
+    <p class="help">Copy these into your Bitaxe’s AxeOS Pool page, then Save and Restart.</p>
   `;
 }
 
@@ -177,7 +181,7 @@ function daysTo() {
   const t = parseFloat(document.getElementById('thresh').value) || 0.0002;
   const d = parseFloat(document.getElementById('dailybtc').value) || 0.0000005;
   const days = d > 0 ? (t / d).toFixed(1) : '—';
-  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approximate days</span><span>${days}</span></div><p class="help">Lightning payouts on Braiins can start from much smaller amounts.</p>`;
+  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approximate days</span><span>${days}</span></div><p class="help">Lightning payouts can be set much lower (from 1 sat).</p>`;
 }
 
 if ('serviceWorker' in navigator) {
