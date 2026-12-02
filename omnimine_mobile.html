@@ -9,15 +9,15 @@
 <title>OmniMine Sovereign</title>
 <link rel="manifest" href="manifest.json">
 <style>
-  :root { --bg: #0a0a1a; --card: #1a0a2e; --accent: #a855f7; --text: #e0e0ff; --green: #22c55e; --muted: #a78bfa; }
+  :root { --bg: #0a0a1a; --card: #1a0a2e; --accent: #a855f7; --text: #e0e0ff; --green: #22c55e; --muted: #a78bfa; --warn: #eab308; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-  h1 { color: var(--accent); font-size: 1.7rem; margin: 0 0 4px; }
+  body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.55; }
+  h1 { color: var(--accent); font-size: 1.65rem; margin: 0 0 4px; }
   h2 { font-size: 1.25rem; color: #c084fc; margin-top: 0; }
-  .subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+  .subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
   .card { background: var(--card); border-radius: 16px; padding: 18px; margin: 14px 0; border: 1px solid #4c1d95; }
   label { display: block; margin: 12px 0 6px; font-size: 0.95rem; font-weight: 500; }
-  .help { font-size: 0.8rem; color: #c4b5fd; margin-top: 2px; }
+  .help { font-size: 0.82rem; color: #c4b5fd; margin-top: 2px; }
   input, select, button, textarea { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid #6d28d9; background: #0d1b2a; color: var(--text); font-size: 16px; }
   button { background: linear-gradient(90deg, #7c3aed, #a855f7); color: white; font-weight: 600; margin-top: 14px; cursor: pointer; border: none; }
   button:active { opacity: 0.85; }
@@ -25,106 +25,109 @@
   .alert { padding: 14px; border-radius: 10px; margin: 12px 0; }
   .profit { background: rgba(34,197,94,0.15); border-left: 4px solid var(--green); }
   .loss { background: rgba(239,68,68,0.15); border-left: 4px solid #ef4444; }
+  .warn { background: rgba(234,179,8,0.15); border-left: 4px solid var(--warn); }
   pre { background: #0d1b2a; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 0.85rem; white-space: pre-wrap; margin: 8px 0; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-  .tabs button { width: auto; flex: 1; min-width: 90px; padding: 12px 8px; font-size: 0.9rem; margin: 0; }
+  .tabs button { width: auto; flex: 1; min-width: 90px; padding: 12px 8px; font-size: 0.88rem; margin: 0; }
   .tabs button.active { background: #a855f7; }
   .hidden { display: none; }
   a { color: #c084fc; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .link-btn { display: inline-block; background: #4c1d95; color: white; padding: 10px 14px; border-radius: 8px; margin: 6px 6px 6px 0; font-size: 0.9rem; text-align: center; }
-  ol { padding-left: 20px; }
+  .link-btn { display: inline-block; background: #4c1d95; color: white; padding: 10px 14px; border-radius: 8px; margin: 6px 6px 6px 0; font-size: 0.88rem; text-align: center; }
+  ol, ul { padding-left: 20px; }
   li { margin: 6px 0; }
 </style>
 </head>
 <body>
 <h1>⚙ OmniMine Sovereign</h1>
-<p class="subtitle">Simple personal Bitcoin mining helper • Private use</p>
+<p class="subtitle">Honest Bitcoin mining helper • Real hardware required • Private use</p>
 
 <div class="tabs">
-  <button class="active" onclick="showTab('start')">Start</button>
-  <button onclick="showTab('calc')">Profit</button>
+  <button class="active" onclick="showTab('reality')">Reality</button>
+  <button onclick="showTab('calc')">Profit Model</button>
   <button onclick="showTab('braiins')">Braiins Setup</button>
-  <button onclick="showTab('opt')">Tips</button>
+  <button onclick="showTab('strategy')">Strategy</button>
 </div>
 
-<div id="start" class="tab">
+<div id="reality" class="tab">
   <div class="card">
-    <h2>How OmniMine works</h2>
-    <p>OmniMine helps you set up real Bitcoin mining with open-source hardware (Bitaxe) and the Braiins pool. It does not mine by itself — your physical miner does the work.</p>
-    <p><strong>Three simple steps:</strong></p>
-    <ol>
-      <li>Create a free Braiins Pool account</li>
-      <li>Connect your Bitaxe (AxeOS) using the settings generated here</li>
-      <li>Set a payout rule so Bitcoin goes straight to your wallet</li>
-    </ol>
-    <div style="margin-top:16px;">
+    <h2>What this app can and cannot do</h2>
+    <div class="alert warn">
+      <strong>Clear boundary:</strong> No software, AI, or browser app can mine Bitcoin profitably by itself. Actual mining requires specialized ASIC hardware (such as Bitaxe) that performs the work and uses electricity. OmniMine helps you model, configure, and optimize real hardware — it does not generate hashrate or profit on its own.
+    </div>
+    <p><strong>What OmniMine does well:</strong></p>
+    <ul>
+      <li>Realistic profitability estimates based on your hardware and electricity cost</li>
+      <li>Ready-to-copy Braiins Pool + AxeOS / Stratum settings</li>
+      <li>Direct links to create accounts, set payouts, and open documentation</li>
+      <li>Plain-English guidance so setup is straightforward</li>
+    </ul>
+    <div style="margin-top:14px;">
       <a class="link-btn" href="https://pool.braiins.com" target="_blank">Create Braiins Account</a>
-      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/" target="_blank">Braiins Guides</a>
       <a class="link-btn" href="https://bitaxe.org" target="_blank">Bitaxe / AxeOS</a>
+      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/" target="_blank">Braiins Guides</a>
     </div>
   </div>
 </div>
 
 <div id="calc" class="tab hidden">
   <div class="card">
-    <h2>Will it make money?</h2>
-    <p class="help">Enter your miner’s numbers. At current network conditions a single Bitaxe is usually only profitable with very cheap electricity.</p>
+    <h2>Profitability model</h2>
+    <p class="help">Enter real numbers from your miner. Results include an approximate Braiins pool fee and show break-even electricity.</p>
     <label>Hashrate (TH/s)</label>
-    <div class="help">How fast your miner hashes. A Bitaxe Gamma is typically around 1.1–1.3.</div>
+    <div class="help">Bitaxe Gamma is typically ~1.1–1.3 TH/s.</div>
     <input type="number" id="hashrate" value="1.2" step="0.1">
-    <label>Power use (Watts)</label>
-    <div class="help">How much electricity it draws. Bitaxe Gamma is usually 15–23 W.</div>
+    <label>Power draw (Watts)</label>
+    <div class="help">Bitaxe Gamma is usually 15–23 W.</div>
     <input type="number" id="power" value="18" step="1">
-    <label>Your electricity cost ($ per kWh)</label>
-    <div class="help">The biggest factor. Aim for $0.06 or lower.</div>
+    <label>Electricity cost ($/kWh)</label>
+    <div class="help">Dominant factor. Profit usually requires ≤ $0.06/kWh with current conditions.</div>
     <input type="number" id="elec" value="0.06" step="0.005">
     <label>Bitcoin price (USD)</label>
     <input type="number" id="price" value="60250" step="100">
     <label>Network hashrate (EH/s)</label>
-    <div class="help">Current network size. Updates roughly; default is fine for estimates.</div>
     <input type="number" id="network" value="960" step="1">
-    <button onclick="calculate()">Calculate Profit</button>
+    <button onclick="calculate()">Calculate</button>
     <div id="results"></div>
   </div>
 </div>
 
 <div id="braiins" class="tab hidden">
   <div class="card">
-    <h2>Braiins Pool Setup</h2>
-    <p class="help">Generate the exact settings for your Bitaxe. Then paste them into AxeOS.</p>
-    <label>Your Braiins username</label>
-    <div class="help">The username you chose when creating the account (case-sensitive).</div>
+    <h2>Braiins + AxeOS setup</h2>
+    <p class="help">Generate exact settings, then paste them into your Bitaxe’s AxeOS interface.</p>
+    <label>Braiins username</label>
+    <div class="help">Case-sensitive username from your Braiins account.</div>
     <input type="text" id="buser" placeholder="yourusername">
     <label>Worker name</label>
-    <div class="help">Any short name for this miner (e.g. bitaxe1). Helps you tell machines apart.</div>
+    <div class="help">Short label for this device (e.g. livingroom1).</div>
     <input type="text" id="worker" value="omnimine1">
     <button onclick="genConfig()">Generate Settings</button>
     <div id="configOut"></div>
-    <div style="margin-top:16px;">
+    <div style="margin-top:14px;">
       <a class="link-btn" href="https://pool.braiins.com" target="_blank">Open Braiins Dashboard</a>
-      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/rewards-and-payouts/" target="_blank">Payout Settings Guide</a>
-      <a class="link-btn" href="https://bitaxe.org/docs" target="_blank">AxeOS Docs</a>
+      <a class="link-btn" href="https://academy.braiins.com/en/braiins-pool/rewards-and-payouts/" target="_blank">Set Lightning Payouts</a>
+      <a class="link-btn" href="https://bitaxe.org" target="_blank">AxeOS / Bitaxe Docs</a>
     </div>
-    <p class="help" style="margin-top:12px;">After generating: open AxeOS on your Bitaxe (usually http://bitaxe.local or its IP), go to Pool, paste the values, Save, then Restart. Then set a Lightning payout rule in the Braiins dashboard so rewards go to your wallet automatically.</p>
+    <p class="help" style="margin-top:12px;">Open AxeOS (usually http://bitaxe.local or the IP shown on the device), go to Pool, paste the values, Save, and Restart. Then set a Lightning payout rule in Braiins so rewards go automatically to your wallet.</p>
   </div>
 </div>
 
-<div id="opt" class="tab hidden">
+<div id="strategy" class="tab hidden">
   <div class="card">
-    <h2>Tips for better results</h2>
+    <h2>Highest-leverage actions</h2>
     <ol>
-      <li><strong>Electricity is everything.</strong> Target $0.06/kWh or less. This matters more than anything else.</li>
-      <li><strong>Use efficient hardware.</strong> Bitaxe Gamma or multi-chip open-source boards. Add more units rather than overclocking one heavily.</li>
-      <li><strong>Prefer Lightning payouts.</strong> In Braiins set a Lightning address. You can receive from 1 sat with no fee.</li>
-      <li><strong>Keep it running.</strong> 24/7 uptime is required for consistent results.</li>
-      <li><strong>Monitor.</strong> Check the Braiins dashboard and your AxeOS page regularly.</li>
+      <li><strong>Electricity cost</strong> — The single largest variable. Target ≤ $0.06/kWh. Everything else is secondary.</li>
+      <li><strong>Hardware efficiency</strong> — Prefer modern Bitaxe Gamma or multi-chip open-source boards. Scale by adding units rather than extreme overclocking.</li>
+      <li><strong>Uptime</strong> — 24/7 operation is required for consistent results.</li>
+      <li><strong>Payout method</strong> — Use Lightning on Braiins (from 1 sat, zero fee) to avoid on-chain costs on small balances.</li>
+      <li><strong>Monitoring</strong> — Check Braiins dashboard and AxeOS regularly. Address rejects or downtime quickly.</li>
     </ol>
-    <label>Payout threshold (BTC)</label>
+    <p class="help">Malcolm-style strategy note: software can surface the optimal configuration and monitor status, but only physical hashrate + low electricity produces actual yield. There is no software path that bypasses this.</p>
+    <label>Desired payout threshold (BTC)</label>
     <input type="number" id="thresh" value="0.0002" step="0.0001">
-    <label>Your estimated daily BTC</label>
+    <label>Estimated daily BTC (from calculator)</label>
     <input type="number" id="dailybtc" value="0.0000005" step="0.0000001">
-    <button onclick="daysTo()">Days to threshold</button>
+    <button onclick="daysTo()">Estimate days to threshold</button>
     <div id="daysOut"></div>
   </div>
 </div>
@@ -150,14 +153,16 @@ function calculate() {
   const powerCost = (w / 1000) * 24 * elec;
   const profit = revenue - powerCost;
   const be = revenue / ((w / 1000) * 24);
-  const alertClass = profit > 0.01 ? 'profit' : 'loss';
-  const alertText = profit > 0.01 ? 'Looks profitable at this electricity cost. Keep it running.' : 'Currently losing money at this electricity cost. Cheaper power or more efficient hardware is needed.';
+  let alertClass = 'loss';
+  let alertText = 'Negative at this electricity cost. Cheaper power or more efficient hardware is required for profit.';
+  if (profit > 0.05) { alertClass = 'profit'; alertText = 'Profitable under these assumptions. Maintain high uptime.'; }
+  else if (profit > 0) { alertClass = 'warn'; alertText = 'Marginally positive. Small changes in electricity or hashrate will decide the outcome.'; }
   document.getElementById('results').innerHTML = `
-    <div class="metric"><span>Daily Bitcoin</span><span>${dailyBTC.toFixed(8)}</span></div>
+    <div class="metric"><span>Daily BTC</span><span>${dailyBTC.toFixed(8)}</span></div>
     <div class="metric"><span>Daily revenue</span><span>$${revenue.toFixed(2)}</span></div>
     <div class="metric"><span>Electricity cost</span><span>$${powerCost.toFixed(2)}</span></div>
     <div class="metric"><span>Daily profit</span><span>$${profit.toFixed(2)}</span></div>
-    <div class="metric"><span>Break-even electricity</span><span>$${be.toFixed(4)}/kWh</span></div>
+    <div class="metric"><span>Break-even</span><span>$${be.toFixed(4)}/kWh</span></div>
     <div class="alert ${alertClass}">${alertText}</div>
   `;
 }
@@ -169,11 +174,9 @@ function genConfig() {
   const v1 = `Stratum Host: stratum.braiins.com\nStratum Port: 3333\nUser: ${field}\nPassword: x`;
   const v2 = `Protocol: Stratum V2\nHost: stratum.braiins.com\nPort: 3333\nAuthority Pubkey: 9awtMD5KQgvRUh2yFbjVeT7b6hjipWcAsQHd6wEhgtDT9soosna\nUser: ${field}\nChannel: Extended\nRequire Auth: On`;
   document.getElementById('configOut').innerHTML = `
-    <h3>Stratum V1 (works everywhere)</h3>
-    <pre>${v1}</pre>
-    <h3>Stratum V2 (recommended if AxeOS 2.14+)</h3>
-    <pre>${v2}</pre>
-    <p class="help">Copy these into your Bitaxe’s AxeOS Pool page, then Save and Restart.</p>
+    <h3>Stratum V1</h3><pre>${v1}</pre>
+    <h3>Stratum V2 (AxeOS 2.14+)</h3><pre>${v2}</pre>
+    <p class="help">Copy into AxeOS Pool page → Save → Restart. Then configure Lightning payouts on Braiins.</p>
   `;
 }
 
@@ -181,7 +184,7 @@ function daysTo() {
   const t = parseFloat(document.getElementById('thresh').value) || 0.0002;
   const d = parseFloat(document.getElementById('dailybtc').value) || 0.0000005;
   const days = d > 0 ? (t / d).toFixed(1) : '—';
-  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approximate days</span><span>${days}</span></div><p class="help">Lightning payouts can be set much lower (from 1 sat).</p>`;
+  document.getElementById('daysOut').innerHTML = `<div class="metric"><span>Approx. days</span><span>${days}</span></div><p class="help">Lightning allows much lower thresholds (from 1 sat).</p>`;
 }
 
 if ('serviceWorker' in navigator) {
